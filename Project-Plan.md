@@ -1,43 +1,204 @@
-# Project Plan
-
 ## Overview
 
-Courtly is a badminton court reservation system that allows players to book courts online and allows venue managers to manage bookings, wallet transactions, and schedules.
+Courtly is a badminton court management and booking system designed to replace manual reservation processes such as phone calls or social media messages. The platform allows players to view available courts and book time slots online, while venue managers can manage court schedules, approve wallet top-ups, monitor transactions, and perform operational tasks.
 
-This project improves the existing application by introducing production-quality practices such as improved deployment architecture, monitoring, logging, automated testing, and security improvements.
+The current system already provides the core booking functionality using a full-stack architecture with a Next.js frontend and a Django REST backend. However, several improvements are needed to make the application closer to a production-quality system.
 
-The goal is to make the system more reliable, observable, and scalable.
+This project focuses on improving the operational and infrastructure aspects of the system, including deployment architecture, observability, monitoring, testing, security, and performance improvements.
 
----
-
-# Features and Improvements
-
-The main work in this project focuses on improving the operational quality of the application rather than adding large new features.
-
-Key improvements include:
-
-- Structured logging for the backend services
-- Monitoring and metrics collection
-- Deployment improvements using Docker-based infrastructure
-- Reverse proxy configuration using Nginx
-- Improved automated testing
-- Security hardening for authentication and API access
-- Performance improvements for frequently used API endpoints
-
-These improvements aim to make the application closer to a production-ready system.
+The existing deployment for Courtly uses DigitalOcean. Therefore, this course project will deploy the system using a different platform, Render, which supports container-based deployments, logging, metrics collection, and managed databases.
 
 ---
 
-# Iteration Plan
+## Main Improvements
 
-<head></head>
-Iteration | Dates | Goal | Major Work | Milestone(s)
--- | -- | -- | -- | --
-Iteration 1 | 9 – 16 Mar | Understand the existing Courtly architecture and prepare the project documentation. | Analyze the current system architecture, document the application components, create the GitHub Wiki, and define the scope of improvements. | Project Wiki created, Project Plan documented, architecture overview documented.
-Iteration 2 | 17 – 23 Mar | Prepare a production-style deployment architecture. | Configure Nginx as a reverse proxy, configure Gunicorn for the Django backend, review Docker deployment setup, and document the deployment architecture. | Application running with Nginx + Gunicorn, Docker deployment verified.
-Iteration 3 | 24 – 30 Mar | Implement centralized logging and error monitoring. | Implement structured logging in backend services, configure container logging, integrate Sentry for error monitoring, and verify error reporting. | Structured logging working, Sentry capturing application errors.
-Iteration 4 | 31 Mar – 6 Apr | Introduce monitoring and metrics collection. | Configure system metrics collection, monitor CPU and memory usage, track API performance metrics, create monitoring dashboards, and configure alerting rules. | Metrics collection working, monitoring dashboard available, alerting configured.
-Iteration 5 | 7 – 13 Apr | Improve automated testing and CI pipeline. | Add unit tests for booking logic and wallet transactions, configure GitHub Actions CI pipeline, and ensure tests run automatically on commits. | Automated tests implemented, CI pipeline running successfully.
-Iteration 6 | 14 – 20 Apr | Improve application security and API performance. | Implement authentication and access control improvements, review API security, optimize database queries, and add database indexes for performance. | Security improvements implemented, API performance improvements verified.
-Iteration 7 | 21 – 27 Apr | Prepare the final demonstration and presentation. | Finalize system improvements, complete documentation, prepare demonstration scenarios, and create presentation materials. | Final system ready, monitoring and logging demonstrated, presentation completed.
+The following production-quality improvements will be implemented.
 
+### Observability
+
+- Centralized structured logging
+- Error monitoring using Sentry
+- Metrics collection for CPU, memory, and request performance
+- Alerting for system failures
+
+### Deployment Improvements
+
+- Use of Nginx as a gateway and reverse proxy
+- Deployment on a cloud platform different from the original deployment
+- Improved container deployment setup
+
+### Testing and CI/CD
+
+- Additional automated unit tests
+- Continuous Integration pipeline using GitHub Actions
+
+### Security Improvements
+
+- Improved authentication validation
+- Better API access control
+- Input validation and security hardening
+
+### Performance Improvements
+
+- Database query optimization
+- Indexing frequently accessed data
+- Improved API response performance
+
+---
+
+## Deployment Platform
+
+The deployment platform selected for this project is **Render**.
+
+Render provides infrastructure for deploying containerized applications and supports logging, metrics, monitoring, and managed databases. It allows Docker-based services to be deployed easily and provides built-in observability tools.
+
+The deployment architecture will include:
+
+- Nginx as a gateway and reverse proxy
+- Django backend served by Gunicorn
+- Next.js frontend
+- PostgreSQL database
+- Docker-based service deployment
+
+This architecture enables better scalability, observability, and reliability compared to the original development setup.
+
+---
+
+## Iteration Plan
+
+The project will be implemented in seven iterations. Each iteration focuses on improving a specific aspect of the system.
+
+---
+
+### Iteration 1 (9 – 16 Mar)
+
+**Goal**
+
+Understand the current Courtly system architecture and prepare the project documentation and development environment.
+
+**Major Work**
+
+- Analyze the existing frontend and backend architecture
+- Review the repository structure and components
+- Identify improvement areas for the project
+- Create the GitHub Wiki
+- Write the initial Project Plan documentation
+
+**Milestone**
+
+Project documentation and architecture overview completed in the GitHub Wiki.
+
+---
+
+### Iteration 2 (17 – 23 Mar)
+
+**Goal**
+
+Improve the deployment architecture by introducing a gateway layer and preparing the system for production-style deployment.
+
+**Major Work**
+
+- Configure Nginx as a reverse proxy gateway
+- Review and update Docker deployment configuration
+- Prepare the system for deployment on the selected platform
+- Document the deployment architecture
+
+**Milestone**
+
+Application successfully running through the Nginx gateway and deployment architecture documented.
+
+---
+
+### Iteration 3 (24 – 30 Mar)
+
+**Goal**
+
+Implement centralized logging and error monitoring to improve system observability.
+
+**Major Work**
+
+- Implement structured logging in backend services
+- Log important application events such as bookings and wallet transactions
+- Integrate Sentry for runtime error monitoring
+- Test error reporting functionality
+
+**Milestone**
+
+Structured logging implemented and error monitoring successfully capturing application errors.
+
+---
+
+### Iteration 4 (31 Mar – 6 Apr)
+
+**Goal**
+
+Introduce system monitoring and metrics collection.
+
+**Major Work**
+
+- Collect metrics for CPU usage, memory usage, and API response times
+- Configure monitoring dashboards
+- Monitor request error rates and system performance
+- Configure alerting rules for system failures
+
+**Milestone**
+
+Metrics collection and monitoring dashboard operational.
+
+---
+
+### Iteration 5 (7 – 13 Apr)
+
+**Goal**
+
+Improve automated testing and implement a Continuous Integration pipeline.
+
+**Major Work**
+
+- Implement unit tests for booking logic
+- Add tests for wallet transactions
+- Configure GitHub Actions CI pipeline
+- Ensure tests run automatically when code is pushed
+
+**Milestone**
+
+Automated tests implemented and CI pipeline running successfully.
+
+---
+
+### Iteration 6 (14 – 20 Apr)
+
+**Goal**
+
+Improve system security and API performance.
+
+**Major Work**
+
+- Review authentication and authorization logic
+- Improve API access control
+- Validate API inputs
+- Optimize database queries
+- Add database indexes for frequently accessed data
+
+**Milestone**
+
+Security improvements implemented and API performance optimized.
+
+---
+
+### Iteration 7 (21 – 27 Apr)
+
+**Goal**
+
+Finalize the project and prepare the system demonstration.
+
+**Major Work**
+
+- Verify that all improvements work correctly
+- Finalize documentation
+- Prepare system demonstration scenarios
+- Prepare presentation materials
+
+**Milestone**
+
+Final system ready for demonstration and presentation.

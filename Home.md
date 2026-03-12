@@ -1,4 +1,4 @@
-Welcome to the courtly-webdev wiki!# Courtly WebDev Improvements
+# Courtly WebDev Improvements
 
 This repository contains improvements to the Courtly badminton court management system as part of a Web Development course project.
 

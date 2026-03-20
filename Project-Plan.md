@@ -102,6 +102,7 @@ Improve the deployment architecture by introducing a gateway layer and preparing
 - Review and update Docker deployment configuration
 - Prepare the system for deployment on the selected platform
 - Document the deployment architecture
+- Replace Django’s built-in authentication with a separate Identity Provider
 
 **Milestone**
 
